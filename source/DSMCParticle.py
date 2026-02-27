@@ -34,7 +34,7 @@ class DSMCParticle():
     @property
     def N_p(self):
         """
-        Number of molecules that are summarized by this particle.
+        Number of molecules that are represented by this particle.
         """
         return self.__N_p
     
@@ -47,6 +47,9 @@ class DSMCParticle():
 
     @property
     def m(self):
+        """
+        Mass of a single molecule of those contained in this particle.
+        """
         return self.__m
     
     @m.setter
@@ -58,8 +61,14 @@ class DSMCParticle():
 
     @property
     def momentum(self):
-        return self.m * self.v
+        """
+        Lumped momentum of the molecules represented by this particle.
+        """
+        return self.m * self.v * self.N_p
     
     @property
     def energy(self):
-        return 0.5 * self.m * np.sum(np.square(self.v))
+        """
+        Lumped kinetic energy of the molecules represented by this particle.
+        """
+        return 0.5 * self.m * np.sum(np.square(self.v)) * self.N_p
