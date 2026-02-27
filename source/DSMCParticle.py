@@ -43,3 +43,11 @@ class DSMCParticle():
             self.__m = new_m
         else:
             pass
+
+    @property
+    def momentum(self):
+        return self.m * self.v
+    
+    @property
+    def energy(self):
+        return 0.5 * self.m * np.sum(np.square(self.v))
