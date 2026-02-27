@@ -6,11 +6,20 @@ import numpy as np
 class DSMCParticle():
     rng = np.random.default_rng()
 
-    def __init__(self, v_0, m, N_p):
+    def __init__(self, r_0, v_0, m, N_p):
+        self.r = r_0
         self.v = v_0
         self.m = m
         self.N_p = N_p
-          
+
+    @property
+    def r(self):
+        return self.__r
+    
+    @r.setter
+    def r(self, new_r):
+        self.__r = new_r
+
     @property
     def v(self):
         """
