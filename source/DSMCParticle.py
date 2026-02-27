@@ -33,6 +33,9 @@ class DSMCParticle():
 
     @property
     def N_p(self):
+        """
+        Number of molecules that are summarized by this particle.
+        """
         return self.__N_p
     
     @N_p.setter
