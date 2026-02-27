@@ -1,0 +1,45 @@
+"""
+Provides a class definition for a DSMC particle.
+"""
+import numpy as np
+
+class DSMCParticle():
+    rng = np.random.default_rng()
+
+    def __init__(self, v_0, m, N_p):
+        self.v = v_0
+        self.m = m
+        self.N_p = N_p
+          
+    @property
+    def v(self):
+        """
+        Absolute velocity in the inertial reference frame.
+        """
+        return self.__v
+    
+    @v.setter
+    def v(self, new_v):
+        self.__v = new_v
+
+    @property
+    def N_p(self):
+        return self.__N_p
+    
+    @N_p.setter
+    def N_p(self, new_N_p):
+        if new_N_p > 0:
+            self.__N_p = new_N_p
+        else:
+            pass
+
+    @property
+    def m(self):
+        return self.__m
+    
+    @m.setter
+    def m(self, new_m):
+        if new_m > 0:
+            self.__m = new_m
+        else:
+            pass
