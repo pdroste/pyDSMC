@@ -47,7 +47,34 @@ class VelocityDistribution():
                              of type {type(self)} is not of shape (3,N).")
         else:
             self.__f = self._normalize_f(new_f)
+        self.__f_max = np.max(self.f, axis=1)
+        self.__n = self.moment_of(1)
+
+    @property
+    def f_max(self):
+        return self.__f_max
+    
+    @f_max.setter
+    def f_max(self):
+        """
+        f_max should never be set externally, only by VelocityDistribution object.
+        """
+        pass
+
+    @property
+    def n(self):
+        return self.__n
+    
+    @n.setter
+    def n(self):
+        """
+        The particle density should never be set externally, only by VelocityDistribution object.
+        """
+        pass
 
     @staticmethod
     def _normalize_f(f):
         return f/np.sum(f, axis=1, keepdims=True)
+    
+    def moment_of(self, property_distribution):
+        return np.trapezoid(self.v, property_distribution*self.f)
