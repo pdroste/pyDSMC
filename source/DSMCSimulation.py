@@ -2,9 +2,14 @@
 Provides a class definition for a DSMC simulation.
 """
 import numpy as np
+from DSMCParticleHandler import DSMCParticleHandler
 
 class DSMCSimulation():
-    def __init__(self, timestep):
+    def __init__(self, timestep, particle_handler=None):
+        if particle_handler is None:
+            self.particle_handler = DSMCParticleHandler()
+        else:
+            self.particle_handler = particle_handler
         self.timestep = timestep
         self.particles  = None
 
