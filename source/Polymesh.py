@@ -16,7 +16,7 @@ class PolyMeshPoint():
     def vec(self):
         return self.__vec
     
-    @property
+    @vec.setter
     def vec(self, new_vec):
         if new_vec.size != 3:
             raise ValueError(f"Input vector {new_vec} on setting \
@@ -24,4 +24,3 @@ class PolyMeshPoint():
         else:
             self.__vec = np.reshape(new_vec, (1,3))
 
-    
