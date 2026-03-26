@@ -5,11 +5,15 @@ import numpy as np
 from DSMCParticleHandler import DSMCParticleHandler
 
 class DSMCSimulation():
-    def __init__(self, timestep, particle_handler=None):
+    def __init__(self, timestep, particle_handler=None, rng=None):
         if particle_handler is None:
             self.particle_handler = DSMCParticleHandler()
         else:
             self.particle_handler = particle_handler
+
+        if rng is None:
+            self.rng = np.random.default_rng
+
         self.timestep = timestep
         self.particles  = None
 
