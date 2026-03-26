@@ -22,7 +22,7 @@ class PolyMeshPoint():
             raise ValueError(f"Input vector {new_vec} on setting \
                              object {self} is not of size 3.")
         else:
-            self.__vec = np.reshape(new_vec, (1,3))
+            self.__vec = np.reshape(new_vec, (3,1))
 
 class PolyMeshFace():
     def __init__(self, points, normal_vector):
@@ -53,7 +53,7 @@ class PolyMeshFace():
                              object {self} is not of size 3.")
         else:
             # set shape to convention
-            buf = np.reshape(new_normal_vector, (1,3))
+            buf = np.reshape(new_normal_vector, (3,1))
             # convert to unit vector
             buf = buf / np.linalg.norm(new_normal_vector)
             # set vector
