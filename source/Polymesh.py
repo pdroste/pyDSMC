@@ -24,3 +24,37 @@ class PolyMeshPoint():
         else:
             self.__vec = np.reshape(new_vec, (1,3))
 
+class PolyMeshFace():
+    def __init__(self, points, normal_vector):
+        self.points = points
+        self.normal_vector = normal_vector
+    
+    @property
+    def points(self):
+        return self.__points
+    
+    @points.setter
+    def points(self, new_points):
+        for point in new_points:
+            if type(point) is not PolyMeshPoint:
+                raise TypeError(f"Type of object {point} in setting of \
+                                points attribute of {self} is not {PolyMeshPoint}.")
+        
+        self.__points = new_points
+
+    @property
+    def normal_vector(self):
+        return self.__normal_vector
+    
+    @normal_vector.setter
+    def normal_vector(self, new_normal_vector):
+        if new_normal_vector.size != 3:
+            raise ValueError(f"Input normal vector {new_normal_vector} on setting \
+                             object {self} is not of size 3.")
+        else:
+            # set shape to convention
+            buf = np.reshape(new_normal_vector, (1,3))
+            # convert to unit vector
+            buf = buf / np.linalg.norm(new_normal_vector)
+            # set vector
+            self.__vec = buf
