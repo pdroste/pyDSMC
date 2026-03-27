@@ -50,8 +50,7 @@ class PolyMeshFace():
     @normal_vector.setter
     def normal_vector(self, new_normal_vector):
         if new_normal_vector.size != 3:
-            raise ValueError(f"Input normal vector {new_normal_vector} on setting \
-                             object {self} is not of size 3.")
+            raise ValueError(f"Input normal vector {new_normal_vector} on setting object {self} is not of size 3.")
         else:
             # set shape to convention
             buf = np.reshape(new_normal_vector, (3,1))
@@ -67,8 +66,37 @@ class PolyMeshFace():
     @face_centre.setter
     def face_centre(self, new_face_centre):
         if new_face_centre.size != 3:
-            raise ValueError(f"Input face centre vector {new_face_centre} on setting \
-                             object {self} is not of size 3.")
+            raise ValueError(f"Input face centre vector {new_face_centre} on setting object {self} is not of size 3.")
         else:
             # set shape to convention
             self.__face_centre = np.reshape(new_face_centre, (3,1))
+
+    @staticmethod
+    def __sorted_points(points, face_centre, face_normal):
+        point_matrix = np.empty(shape=(3,len(points)))
+
+        # put point vectors into matrix
+        for i in range(len(points)):
+            point_matrix[3, i] = points[i]
+
+        # calculate second basis vector for face reference system
+        # using first point in list as basis
+        second_base = points[0] - face_centre
+        second_base = second_base / np.linalg.norm(second_base)
+
+        # determine third base as cross-product
+        third_base = np.cross(face_normal, second_base)
+
+        # determine part of point vectors that correspond to second third base
+        second_part = np.transpose(point_matrix.T @ second_base)
+        third_part = np.transpose(point_matrix.T @ third_base)
+
+        # determine polar angle reconstructed from vector components
+        # as means of sorting
+        polar_angle = np.atan2(third_part, second_part)
+
+        # create list of sorted point indices
+        sorted_indices = np.argsort(polar_angle)
+
+        # return sorted indices and points
+        return sorted_indices, points[sorted_indices]
