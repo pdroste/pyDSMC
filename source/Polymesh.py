@@ -25,9 +25,10 @@ class PolyMeshPoint():
             self.__vec = np.reshape(new_vec, (3,1))
 
 class PolyMeshFace():
-    def __init__(self, points, normal_vector):
+    def __init__(self, points, normal_vector, face_centre):
         self.points = points
         self.normal_vector = normal_vector
+        self.face_centre = face_centre
     
     @property
     def points(self):
@@ -58,3 +59,16 @@ class PolyMeshFace():
             buf = buf / np.linalg.norm(new_normal_vector)
             # set vector
             self.__vec = buf
+
+    @property
+    def face_centre(self):
+        return self.__face_centre
+
+    @face_centre.setter
+    def face_centre(self, new_face_centre):
+        if new_face_centre.size != 3:
+            raise ValueError(f"Input face centre vector {new_face_centre} on setting \
+                             object {self} is not of size 3.")
+        else:
+            # set shape to convention
+            self.__face_centre = np.reshape(new_face_centre, (3,1))
