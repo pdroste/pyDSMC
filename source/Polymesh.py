@@ -73,6 +73,8 @@ class PolyMeshFace():
 
     @staticmethod
     def __sorted_points(points, face_centre, face_normal):
+        """Returns indices and sorted list of face vertices sorted according
+        to the openFOAM convention (around face normal by right-hand rule)"""
         point_matrix = np.empty(shape=(3,len(points)))
 
         # put point vectors into matrix
