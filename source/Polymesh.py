@@ -102,3 +102,49 @@ class PolyMeshFace():
 
         # return sorted indices and points
         return sorted_indices, points[sorted_indices]
+
+class PolyMeshCell():
+    def __init__(self, faces, cell_centre):
+        self.faces = faces
+        self.centre = cell_centre
+    
+    @property
+    def faces(self):
+        return self.__faces
+    
+    @faces.setter
+    def faces(self, new_faces):
+        for face in new_faces:
+            if type(face) is not PolyMeshFace:
+                raise TypeError(f"Type of object {face} in setting of \
+                                points attribute of {self} is not {PolyMeshFace}.")
+        
+        self.__faces = new_faces
+
+    @property
+    def centre(self):
+        return self.__centre
+    
+    @centre.setter
+    def centre(self, new_centre):
+        if new_centre.size != 3:
+            raise ValueError(f"Input cell centre vector {new_centre} on setting object {self} is not of size 3.")
+        else:
+            # set shape to convention
+            self.__centre = np.reshape(new_centre, (3,1))
+
+    def geometrical_closedness(self):
+        closedness = np.zeros((3,1))
+
+        for face in self.faces:
+            # determine whether face vector points outward
+            centre_to_face = face.face_centre - self.centre
+            normal_proj = face.normal_vector.T @ centre_to_face
+
+            # if normal_vector of face currently points outward, use negated vector instead
+            if normal_proj < 1:
+                closedness -= face.normal_vector
+            else:
+                closedness += face.normal_vector
+            
+            return closedness
