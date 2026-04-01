@@ -25,10 +25,10 @@ class PolyMeshPoint():
             self.__vec = np.reshape(new_vec, (3,1))
 
 class PolyMeshFace():
-    def __init__(self, points, normal_vector, face_centre):
+    def __init__(self, points, normal_vector, centre):
         self.points = points
         self.normal_vector = normal_vector
-        self.face_centre = face_centre
+        self.centre = centre
     
     @property
     def points(self):
@@ -60,16 +60,16 @@ class PolyMeshFace():
             self.__vec = buf
 
     @property
-    def face_centre(self):
-        return self.__face_centre
+    def centre(self):
+        return self.__centre
 
-    @face_centre.setter
-    def face_centre(self, new_face_centre):
-        if new_face_centre.size != 3:
-            raise ValueError(f"Input face centre vector {new_face_centre} on setting object {self} is not of size 3.")
+    @centre.setter
+    def centre(self, new_centre):
+        if new_centre.size != 3:
+            raise ValueError(f"Input face centre vector {new_centre} on setting object {self} is not of size 3.")
         else:
             # set shape to convention
-            self.__face_centre = np.reshape(new_face_centre, (3,1))
+            self.__centre = np.reshape(new_centre, (3,1))
 
     @staticmethod
     def __sorted_points(points, face_centre, face_normal):
@@ -138,7 +138,7 @@ class PolyMeshCell():
 
         for face in self.faces:
             # determine whether face vector points outward
-            centre_to_face = face.face_centre - self.centre
+            centre_to_face = face.centre - self.centre
             normal_proj = face.normal_vector.T @ centre_to_face
 
             # if normal_vector of face currently points outward, use negated vector instead
