@@ -147,4 +147,4 @@ class PolyMeshCell():
             else:
                 closedness += face.normal_vector
             
-            return closedness
+            return np.linalg.norm(closedness)
