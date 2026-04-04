@@ -73,6 +73,24 @@ class PolyMeshFace():
             # set shape to convention
             self.__centre = np.reshape(new_centre, (3,1))
 
+    def edges(self, uid_only=False):
+        """
+        Returns edges as an ordered list based on the order of points.
+        """
+        edges = []
+        
+        if uid_only:
+            for i in range(len(self.points)):                
+                edges[i-1] = (self.points[i-1].uid, self.points[i].uid)
+        else:
+            for i in range(len(self.points)):                
+                edges[i-1] = (self.points[i-1], self.points[i])
+
+        return edges
+
+
+
+
     @staticmethod
     def __sorted_points(points, face_centre, face_normal):
         """Returns indices and sorted list of face vertices sorted according
