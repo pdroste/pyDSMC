@@ -6,8 +6,9 @@ standard of openFOAM.
 import numpy as np
 
 class PolyMeshPoint():
-    def __init__(self, vec):
+    def __init__(self, vec, uid):
         self.vec = vec
+        self.uid = uid
 
     def __iter__(self):
         yield from self.vec.tolist()
@@ -25,10 +26,11 @@ class PolyMeshPoint():
             self.__vec = np.reshape(new_vec, (3,1))
 
 class PolyMeshFace():
-    def __init__(self, points, normal_vector, centre):
+    def __init__(self, points, normal_vector, centre, uid):
         self.points = points
         self.normal_vector = normal_vector
         self.centre = centre
+        self.uid = uid
     
     @property
     def points(self):
@@ -104,9 +106,10 @@ class PolyMeshFace():
         return sorted_indices, points[sorted_indices]
 
 class PolyMeshCell():
-    def __init__(self, faces, cell_centre):
+    def __init__(self, faces, cell_centre, uid):
         self.faces = faces
         self.centre = cell_centre
+        self.uid = uid
     
     @property
     def faces(self):
