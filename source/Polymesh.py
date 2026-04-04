@@ -88,9 +88,6 @@ class PolyMeshFace():
 
         return edges
 
-
-
-
     @staticmethod
     def __sorted_points(points, face_centre, face_normal):
         """Returns indices and sorted list of face vertices sorted according
@@ -169,3 +166,24 @@ class PolyMeshCell():
                 closedness += face.normal_vector
             
             return np.linalg.norm(closedness)
+
+    def topological_closedness(self):
+        edges = dict()
+
+        for face in self.faces:
+            face_edges = face.edges(uid_only=True)
+
+            for face_edge in face_edges:
+                non_direc_edge = set(face_edge)
+                if non_direc_edge in edges.keys():
+                    edges[non_direc_edge] = edges[non_direc_edge]+1
+                else:
+                    edges[non_direc_edge] = 1
+        
+        for edge, used_by in edges.items():
+            if used_by != 2:
+                return False, RuntimeError(f"Cell {self} is not topologically \
+                                            closed. Edge {edge} is used by \
+                                            {used_by} faces instead of 2.")
+            else:
+                return True, None
